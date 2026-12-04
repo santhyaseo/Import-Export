@@ -13,20 +13,7 @@ The backend is fully powered by **SQL (MySQL)** using **Sequelize ORM** and **my
 ### 1. Database Configuration in `.env`
 In `server/.env`:
 ```env
-PORT=5000
 
-# SQL Database Configuration (MySQL / MariaDB / XAMPP / WAMP / Cloud MySQL)
-DB_DIALECT=mysql
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=freelax_international
-DB_USER=root
-DB_PASSWORD=
-
-JWT_SECRET=freelax_secret_key_agro_import_export_2026
-CLIENT_URL=http://localhost:5173
-ADMIN_DEFAULT_EMAIL=admin@freelax.com
-ADMIN_DEFAULT_PASSWORD=Admin@123456
 ```
 
 ### 2. Ready-to-Import SQL Dump
