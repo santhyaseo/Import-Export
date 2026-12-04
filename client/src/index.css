@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ivory text-charcoal font-sans antialiased selection:bg-accentGreen selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-charcoal font-bold tracking-tight;
+  }
+
+  p {
+    @apply text-mutedText leading-relaxed;
+  }
+}
+
+/* Custom UI Components tailored to Freelax Theme */
+@layer components {
+  /* Primary Button: Sand Beige background, Forest Green text, Soft border, Hover darker sand */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-forest bg-sand hover:bg-sand-hover border border-[#e0d4c0] shadow-sm transition-all duration-200 active:scale-[0.98] cursor-pointer;
+  }
+
+  /* Secondary Button: Secondary Green background, White text */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-white bg-accentGreen hover:bg-accentGreen-hover shadow-sm transition-all duration-200 active:scale-[0.98] cursor-pointer;
+  }
+
+  /* Outline Button */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-medium text-forest border border-borderSage hover:bg-sage/40 transition-all duration-200 cursor-pointer;
+  }
+
+  /* Card styling */
+  .agro-card {
+    @apply bg-white border border-borderSage rounded-2xl shadow-soft hover:shadow-elevated transition-all duration-300 overflow-hidden;
+  }
+
+  /* Alternate section styling */
+  .section-alternate {
+    @apply bg-sage;
+  }
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ede1;
+}
+::-webkit-scrollbar-thumb {
+  background: #1F6848;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #123D2B;
+}
+
+/* Smooth continuous horizontal marquee for Verified Certifications */
+@keyframes freelax-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: freelax-marquee 32s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
